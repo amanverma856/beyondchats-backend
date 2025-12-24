@@ -1,59 +1,161 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+BeyondChats Backend API (Laravel)
+ Project Overview
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+This project is a Laravel-based REST API built as part of the BeyondChats technical assignment.
+The API allows users to create and fetch articles stored in a MySQL database.
 
-## About Laravel
+This backend focuses on:
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Clean API structure
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Database migrations
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+RESTful endpoints
 
-## Learning Laravel
+Laravel best practices
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+🛠 Tech Stack
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Backend Framework: Laravel 12
 
-## Laravel Sponsors
+Language: PHP 8+
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Database: MySQL
 
-### Premium Partners
+ORM: Eloquent
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Server: Laravel Built-in Server / Apache (XAMPP)
 
-## Contributing
+ Project Structure
+backend-laravel/
+├── app/
+│   ├── Http/Controllers/ArticleController.php
+│   └── Models/Article.php
+├── database/
+│   └── migrations/
+│       └── create_articles_table.php
+├── routes/
+│   └── web.php
+├── .env
+├── composer.json
+└── README.md
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+🗄 Database Schema
 
-## Code of Conduct
+Table: articles
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Column	Type
+id	bigint (auto increment)
+title	string
+content	text
+created_at	timestamp
+updated_at	timestamp
+🔗 API Endpoints
+ Get All Articles
 
-## Security Vulnerabilities
+GET
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+/articles
 
-## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Response
+
+[
+  {
+    "id": 1,
+    "title": "Sample Article",
+    "content": "Sample content",
+    "created_at": "2025-12-23",
+    "updated_at": "2025-12-23"
+  }
+]
+
+ Create Article
+
+POST
+
+/articles
+
+
+Request Body (JSON)
+
+{
+  "title": "My First Article",
+  "content": "This is article content"
+}
+
+
+Response
+
+{
+  "id": 1,
+  "title": "My First Article",
+  "content": "This is article content",
+  "created_at": "2025-12-23",
+  "updated_at": "2025-12-23"
+}
+
+ How to Run Locally
+1️ Clone Repository
+git clone https://github.com/amanverma856/beyondchats-backend.git
+cd backend-laravel
+
+2️ Install Dependencies
+composer install
+
+3️ Setup Environment
+cp .env.example .env
+php artisan key:generate
+
+
+Update .env:
+
+DB_DATABASE=your_db_name
+DB_USERNAME=root
+DB_PASSWORD=
+
+4️ Run Migrations
+php artisan migrate
+
+5️ Start Server
+php artisan serve
+
+
+Server will run at:
+
+http://127.0.0.1:8000
+
+ Testing API
+
+You can test APIs using:
+
+Postman
+
+Browser (GET request)
+
+curl
+
+Example:
+
+http://127.0.0.1:8000/articles
+
+ Assignment Notes
+
+This backend was created strictly for the BeyondChats assignment
+
+Focus is on API functionality, not frontend
+
+Database migrations and REST APIs implemented successfully
+
+ Author
+
+Aman Verma
+B.Tech Graduate | Backend Developer
+GitHub: https://github.com/amanverma856
+
+ Status
+
+✔ Backend Complete
+✔ API Working
+✔ Database Integrated
+✔ Assignment Ready for Submission
